@@ -28,8 +28,8 @@
 ## 使用
 
 ```sh
-git clone https://github.com/${MULTIENDSTACK_GITHUB_ORG:-<ORG>}/multiendstack-micro-host-react-node.git
-cd multiendstack-micro-host-react-node
+git clone https://github.com/SuAries/MultiEndStack.git
+cd MultiEndStack/multiendstack-micro-host-react-node
 cp .env.development.example .env.development
 cp config/backend.env.development.example config/backend.env.development
 cp frontend/.env.development.example frontend/.env.development

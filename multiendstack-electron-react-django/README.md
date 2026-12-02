@@ -28,8 +28,8 @@
 ## 使用
 
 ```sh
-git clone https://github.com/${MULTIENDSTACK_GITHUB_ORG:-<ORG>}/multiendstack-electron-react-django.git
-cd multiendstack-electron-react-django
+git clone https://github.com/SuAries/MultiEndStack.git
+cd MultiEndStack/multiendstack-electron-react-django
 cp .env.development.example .env.development
 cp config/backend.env.development.example config/backend.env.development
 cp frontend/.env.development.example frontend/.env.development
