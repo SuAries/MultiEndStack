@@ -27,6 +27,8 @@
 
 ## 使用
 
+本组合是聚合仓 [`SuAries/MultiEndStack`](https://github.com/SuAries/MultiEndStack.git) 下的独立工程目录 `multiendstack-electron-react-python`。
+
 ```sh
 git clone https://github.com/SuAries/MultiEndStack.git
 cd MultiEndStack/multiendstack-electron-react-python
