@@ -2,21 +2,10 @@
 
 独立可运行 MultiEndStack 组合：**web** + **vue** + **python**（默认 UI：`element-plus`）。
 
-## 克隆
+## 获取本组合
 
 本组合托管在聚合仓 [`SuAries/MultiEndStack`](https://github.com/SuAries/MultiEndStack) 的 `multiendstack-web-vue-python/` 目录。  
-**请只克隆本组合，不要 `git clone` 整仓。**
-
-### 方式一：git sparse-checkout（推荐，保留 Git）
-
-```sh
-git clone --filter=blob:none --sparse https://github.com/SuAries/MultiEndStack.git
-cd MultiEndStack
-git sparse-checkout set multiendstack-web-vue-python
-cd multiendstack-web-vue-python
-```
-
-### 方式二：degit（只取源码，无 Git 历史）
+**不要** `git clone` 整仓；用下面命令**只下载本组合源码**：
 
 ```sh
 npx --yes degit SuAries/MultiEndStack/multiendstack-web-vue-python multiendstack-web-vue-python

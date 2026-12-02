@@ -2,28 +2,17 @@
 
 一体式多端管理后台工程套件：每个 `multiendstack-*` 目录都是 **前端 + 后端 + 配置 + 文档** 齐套、可独立安装运行的完整应用。
 
-## 克隆（选一个组合，只拉那一个）
+## 获取组合（选一个，只下载那一个）
 
-**不要** `git clone` 后把 50 个组合全拉下来当日常开工方式。选定目录名后，用下面任一方式**只克隆该组合**。
-
-### 方式一：git sparse-checkout（推荐，保留 Git）
+**不要** `git clone` 整仓。选定目录名后，用 `degit` **只下载该组合源码**：
 
 ```sh
 # 将 multiendstack-electron-react-django 换成你选的组合目录名
-git clone --filter=blob:none --sparse https://github.com/SuAries/MultiEndStack.git
-cd MultiEndStack
-git sparse-checkout set multiendstack-electron-react-django
-cd multiendstack-electron-react-django
-```
-
-### 方式二：degit（只取源码，无 Git 历史）
-
-```sh
 npx --yes degit SuAries/MultiEndStack/multiendstack-electron-react-django multiendstack-electron-react-django
 cd multiendstack-electron-react-django
 ```
 
-### 克隆后启动
+### 下载后启动
 
 环境：Node.js **22.13+**（Java 组合另需 JDK 17+），推荐 pnpm。
 
@@ -126,6 +115,6 @@ pnpm dev
 
 ## 说明
 
-- 本仓库是**聚合托管**：便于浏览与对比；日常开工请用「克隆」一节只取一份。
-- 每个组合目录内的 `README.md` 也写有针对该组合的完整克隆与启动说明。
+- 本仓库是**聚合托管**：便于浏览与对比；日常开工请用 `degit` 只取一份。
+- 每个组合目录内的 `README.md` 也写有针对该组合的获取与启动说明。
 - 由维护者仓 `pnpm sync:apps:push` 同步生成；业务真源在维护者仓 `shared/`。
