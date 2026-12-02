@@ -55,6 +55,8 @@ pnpm install
 ```
 
 Vue 可选：element-plus / ant-design / naive / arco / tdesign；React 可选：ant-design / arco / tdesign。仓内已含 `ui-packs/`。
+
+
 ## 桌面壳
 
 ```sh
@@ -64,6 +66,7 @@ pnpm desktop:start
 ```
 
 后端地址见 `config/desktop.env.example`（`MULTIENDSTACK_BACKEND_URL`）。
+
 ## 仅获取本组合（可选）
 
 本工程托管在聚合仓 [`SuAries/MultiEndStack`](https://github.com/SuAries/MultiEndStack) 的 `multiendstack-tauri-react-django/` 目录。若只想检出本组合：
