@@ -1,0 +1,20 @@
+---
+description: multiendstack-tauri-vue-go go backend coding standards (Go)
+globs: backend/**/*
+alwaysApply: false
+---
+
+# Backend coding — multiendstack-tauri-vue-go
+
+Stack: **Go** (`go`)
+
+- Entry: backend/cmd/server
+- Dev: `cd backend && go run ./cmd/server`
+- Data: 存储在 `internal/store`；配置与端口跟现有 env 一致
+- HTTP 组装在 `internal/app`；不要引入与现有模块风格冲突的 web 框架
+- 新增 handler 保持 JSON 字段名与其它后端实现对齐
+- 测试可参考 `internal/app/*_test.go`
+- Go：handler 在 `internal/app`，存储 `internal/store`；勿另起冲突 web 框架
+- 错误与 JSON 形状跟邻接 handler；测例参考现有 `*_test.go`
+- JSON field names are contracts; rename only with frontend + `docs/api.md`
+- Authz is server-side; CSRF on writes; secrets from ENV only

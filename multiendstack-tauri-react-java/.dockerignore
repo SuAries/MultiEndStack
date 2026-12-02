@@ -1,0 +1,5 @@
+**
+!dist/
+!dist/app.jar
+!deploy/
+!deploy/Dockerfile

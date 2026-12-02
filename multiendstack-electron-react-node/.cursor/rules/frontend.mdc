@@ -1,0 +1,18 @@
+---
+description: multiendstack-electron-react-node react/desktop frontend coding standards (UI ant-design)
+globs: frontend/**/*.{ts,tsx,js,jsx,css,scss}
+alwaysApply: false
+---
+
+# Frontend coding — multiendstack-electron-react-node
+
+Stack: **react** · target **electron** · UI **ant-design** · lang **ts**
+
+- React 函数组件 + hooks；跟邻接文件，不混用 class 组件范式
+- 目录：`frontend/src/views` · 路由入口 · `store` · `api/<module>` · `utils/http` · `ui`
+- UI 只经 `src/ui`（当前 **ant-design**）；可切换 ant-design / arco / tdesign
+- 桌面端多为 **HashRouter**；请求走 desktop adapter
+- HTTP only via project http helper; business APIs under `api/<module>/`
+- Zero field mapping: forms/payloads/props use backend names only
+- PC UI switch only via set-ui.mjs; allowed: ant-design, arco, tdesign; current: ant-design
+- Desktop: hash routing + desktop transport/adapters

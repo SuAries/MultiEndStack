@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:18
+    profiles: [postgres]
+    environment:
+      POSTGRES_DB: multiendstack
+      POSTGRES_USER: multiendstack
+      POSTGRES_PASSWORD: ${MULTIENDSTACK_DB_PASSWORD:?Set MULTIENDSTACK_DB_PASSWORD}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql"]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U multiendstack -d multiendstack"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  mysql:
+    image: mysql:8.4
+    profiles: [mysql]
+    environment:
+      MYSQL_DATABASE: multiendstack
+      MYSQL_USER: multiendstack
+      MYSQL_PASSWORD: ${MULTIENDSTACK_DB_PASSWORD:?Set MULTIENDSTACK_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-}
+    ports: ["127.0.0.1:3306:3306"]
+    volumes: ["mysql-data:/var/lib/mysql"]
+    healthcheck:
+      test: [CMD, mysqladmin, ping, -h, 127.0.0.1, --silent]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  postgres-data:
+  mysql-data:

@@ -1,0 +1,15 @@
+**
+!deploy/
+!deploy/Dockerfile
+!dist/
+!dist/**
+**/.env
+**/.env.*
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/*.db-*
+**/*.pem
+**/*.key
+**/data/
+**/__pycache__/

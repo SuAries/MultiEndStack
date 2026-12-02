@@ -1,0 +1,11 @@
+---
+description: multiendstack-micro-host-react-java micro-frontend micro-host coding standards
+globs: frontend/src/micro/**/*,frontend/micro-host.html,frontend/public/micro-apps.json
+alwaysApply: false
+---
+
+# Micro-frontend — multiendstack-micro-host-react-java (micro-host)
+
+- Host port 5173; configure VITE_MICRO_CHILD_URL + exact VITE_MICRO_ALLOWED_ORIGIN
+- Use micro-app sandbox; clean up on page close
+- Never send cookies/tokens/passwords to child

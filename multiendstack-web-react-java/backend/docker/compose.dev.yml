@@ -1,0 +1,12 @@
+services:
+  admin:
+    image: eclipse-temurin:17-jre
+    working_dir: /app
+    command: ["java", "-jar", "admin/target/app.jar"]
+    environment:
+      SERVER_PORT: "9001"
+      MULTIENDSTACK_ADMIN_PASSWORD: "123456"
+    ports:
+      - "9001:9001"
+    volumes:
+      - ..:/app

@@ -1,0 +1,11 @@
+---
+description: multiendstack-micro-child-vue-java micro-frontend micro-child coding standards
+globs: frontend/src/micro/**/*,frontend/micro-host.html,frontend/public/micro-apps.json
+alwaysApply: false
+---
+
+# Micro-frontend — multiendstack-micro-child-vue-java (micro-child)
+
+- Child default port 5174; standalone + embedded both work
+- connectMicroChild must unmount cleanly
+- Own session auth; Host hints are not authority

@@ -1,0 +1,14 @@
+{
+  "apps": [
+    {
+      "id": "demo-child",
+      "title": "演示子应用",
+      "entry": "http://127.0.0.1:5174/",
+      "routePrefix": "/apps/demo",
+      "menuPath": "/profile",
+      "healthUrl": "http://127.0.0.1:5174/",
+      "grayPercent": 100,
+      "fallbackUrl": "http://127.0.0.1:5174/fallback.html"
+    }
+  ]
+}

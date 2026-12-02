@@ -1,0 +1,12 @@
+{
+  "preset": "admin",
+  "frontend": "react",
+  "ui": "ant-design",
+  "language": "ts",
+  "target": "micro-frontend",
+  "backend": "java",
+  "preferredPackageManager": "pnpm",
+  "preferredPackageManagerVersion": "10.28.2",
+  "microRole": "host",
+  "schemaVersion": 2
+}

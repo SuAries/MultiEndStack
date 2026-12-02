@@ -1,0 +1,26 @@
+---
+description: multiendstack-web-react-django architecture+coding rules (web/react/django/ant-design)
+alwaysApply: true
+---
+
+# multiendstack-web-react-django — always on
+
+This repo is **web + react + django** (UI `ant-design`). Do not apply norms from other MultiEndStack combos.
+
+## Architecture
+- Kind: `web`; default frontend port **5173**
+- Backend: Django — backend/manage.py + apps/adminapi
+- Facts: `multiendstack.preset.json` must stay react/ant-design/web/django
+- Standard web admin combo — Vite + proxied /api session cookie flow.
+
+## Coding MUST
+- **零字段映射（MUST）**：`v-model`/表单 state/请求体/响应读取/组件 props 一律后端原字段名与层级；禁止 alias→remap
+- **类型（MUST）**：本仓语言 ts；公共 API 显式类型；拒绝 `any` 绕过，未知用 `unknown` 收窄
+- **质量（MUST）**：不关闭 strict/lint/类型检查；不提交密钥；改动限于任务范围
+- **命名**：文件/符号跟邻接模块；新增管理页同步组件白名单与后端 PAGE_KEYS/权限
+- React：状态与副作用跟现有 hooks 模式；列表 key 稳定
+- 样式跟本仓现有方案与当前 UI token
+- Django：URL 在 `apps/adminapi`/`config/urls`；runtime 逻辑在 `apps/adminapi/runtime/`
+- settings 只经本仓配置扩展；迁移/DB 跟 `docs/database.md` 与 schema
+
+Follow root `AGENTS.md` for full combo norms. Human docs: `docs/`.

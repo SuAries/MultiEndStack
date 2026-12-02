@@ -1,0 +1,5 @@
+[project]
+name = "multiendstack-micro-child-react-python-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "MultiEndStack native Python and SQLite backend"

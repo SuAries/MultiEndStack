@@ -1,0 +1,21 @@
+---
+description: multiendstack-micro-host-vue-java java backend coding standards (Java / Spring Boot)
+globs: backend/**/*
+alwaysApply: false
+---
+
+# Backend coding — multiendstack-micro-host-vue-java
+
+Stack: **Java / Spring Boot** (`java`)
+
+- Entry: backend/admin（Maven 多模块，`./mvnw`）
+- Dev: `cd backend && ./mvnw -q -pl admin -am spring-boot:run --batch-mode --no-transfer-progress`
+- Data: H2/本地数据目录随 backend 运行时配置；resync 会尽量保留 runtime DB
+- 改接口优先看 `backend/admin` 与 `modules/sys-module`
+- 写操作需 CSRF；SSE/异步接口注意 Security 异步上下文
+- 构建产物参考 `admin/target`；勿手改 wrapper 以外的 Maven 坐标 unless 任务要求
+- Java：新接口放既有 admin/modules 分层；Security + CSRF 与邻接 Controller 一致
+- SSE/异步须保留 Security 异步上下文；JSON 字段即契约，改名同步前端与 `docs/api.md`
+- Maven：优先 `./mvnw`；勿随意改 wrapper/坐标 unless 任务要求
+- JSON field names are contracts; rename only with frontend + `docs/api.md`
+- Authz is server-side; CSRF on writes; secrets from ENV only

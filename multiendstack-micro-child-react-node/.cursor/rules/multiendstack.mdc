@@ -1,0 +1,26 @@
+---
+description: multiendstack-micro-child-react-node architecture+coding rules (micro-child/react/node/ant-design)
+alwaysApply: true
+---
+
+# multiendstack-micro-child-react-node — always on
+
+This repo is **micro-child + react + node** (UI `ant-design`). Do not apply norms from other MultiEndStack combos.
+
+## Architecture
+- Kind: `micro-child`; default frontend port **5174**
+- Backend: Node.js（ESM） — backend/src/main.mjs
+- Facts: `multiendstack.preset.json` must stay react/ant-design/micro-child/node
+- Micro-frontend child: default port 5174; preserve connectMicroChild unmount and own session auth.
+
+## Coding MUST
+- **零字段映射（MUST）**：`v-model`/表单 state/请求体/响应读取/组件 props 一律后端原字段名与层级；禁止 alias→remap
+- **类型（MUST）**：本仓语言 ts；公共 API 显式类型；拒绝 `any` 绕过，未知用 `unknown` 收窄
+- **质量（MUST）**：不关闭 strict/lint/类型检查；不提交密钥；改动限于任务范围
+- **命名**：文件/符号跟邻接模块；新增管理页同步组件白名单与后端 PAGE_KEYS/权限
+- React：状态与副作用跟现有 hooks 模式；列表 key 稳定
+- 样式跟本仓现有方案与当前 UI token
+- Node ESM：路由 `routes.mjs`、领域 `service.mjs`、安全 `security.mjs`；保持现有边界
+- 新增依赖写入 `backend/package.json`；JSON 字段与其它后端实现对齐
+
+Follow root `AGENTS.md` for full combo norms. Human docs: `docs/`.

@@ -1,0 +1,12 @@
+{
+  "appId": "dev.multiendstack.multiendstack-electron-vue-python",
+  "productName": "multiendstack-electron-vue-python",
+  "icon": "desktop/icon.png",
+  "directories": { "output": "desktop/release" },
+  "files": ["desktop/main.cjs", "desktop/preload.cjs", "desktop/policy.cjs", "frontend/dist/**/*", "package.json"],
+  "extraMetadata": { "main": "desktop/main.cjs" },
+  "mac": { "target": ["dir"], "identity": null, "category": "public.app-category.developer-tools" },
+  "win": { "target": ["dir"] },
+  "linux": { "target": ["dir"], "category": "Development" },
+  "publish": null
+}

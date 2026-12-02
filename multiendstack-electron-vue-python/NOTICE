@@ -1,0 +1,9 @@
+MultiEndStack
+Copyright 2026 MultiEndStack contributors
+
+Licensed under the Apache License, Version 2.0.
+
+Includes Apache Maven Wrapper scripts, version 3.3.4, from the Apache Maven project.
+Copyright The Apache Software Foundation. Licensed under Apache-2.0.
+MultiEndStack modified the POSIX script to extract checksum-pinned ZIP archives with
+the JDK jar tool when unzip is unavailable, retaining checksum verification.

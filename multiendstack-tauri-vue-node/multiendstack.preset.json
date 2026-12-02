@@ -1,0 +1,11 @@
+{
+  "preset": "admin",
+  "frontend": "vue",
+  "ui": "element-plus",
+  "language": "ts",
+  "target": "tauri",
+  "backend": "node",
+  "preferredPackageManager": "pnpm",
+  "preferredPackageManagerVersion": "10.28.2",
+  "schemaVersion": 2
+}

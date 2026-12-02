@@ -1,0 +1,19 @@
+---
+description: multiendstack-tauri-react-python python backend coding standards (Python（轻量 ASGI/脚本服务）)
+globs: backend/**/*
+alwaysApply: false
+---
+
+# Backend coding — multiendstack-tauri-react-python
+
+Stack: **Python（轻量 ASGI/脚本服务）** (`python`)
+
+- Entry: backend/server.py → app/
+- Dev: `cd backend && python3 server.py`
+- Data: 配置在 `app/config.py`，DB 在 `app/db.py`
+- handlers / service / security 分层保持现有文件边界
+- 依赖以本仓 py 清单 / Makefile 为准，勿擅加全局 pip 包文档外依赖
+- Python：`app/handlers` · `service` · `security` · `config`/`db` 分层保持
+- 依赖以本仓清单为准；勿引入文档外全局包当默认可运行前提
+- JSON field names are contracts; rename only with frontend + `docs/api.md`
+- Authz is server-side; CSRF on writes; secrets from ENV only

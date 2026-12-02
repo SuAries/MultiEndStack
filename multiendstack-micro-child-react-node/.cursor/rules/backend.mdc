@@ -1,0 +1,20 @@
+---
+description: multiendstack-micro-child-react-node node backend coding standards (Node.js（ESM）)
+globs: backend/**/*
+alwaysApply: false
+---
+
+# Backend coding — multiendstack-micro-child-react-node
+
+Stack: **Node.js（ESM）** (`node`)
+
+- Entry: backend/src/main.mjs
+- Dev: `node backend/src/main.mjs`
+- Data: 默认 SQLite（如 `backend/data/`）；保持字段与路由和 `src/routes.mjs` / `service.mjs` 一致
+- 路由在 `backend/src/routes.mjs`，领域逻辑在 `service.mjs`
+- 安全与会话在 `security.mjs`；AI 相关见 `ai_studio.mjs`
+- 本仓 workspace 含 `backend` 包，改依赖要改 backend/package.json
+- Node ESM：路由 `routes.mjs`、领域 `service.mjs`、安全 `security.mjs`；保持现有边界
+- 新增依赖写入 `backend/package.json`；JSON 字段与其它后端实现对齐
+- JSON field names are contracts; rename only with frontend + `docs/api.md`
+- Authz is server-side; CSRF on writes; secrets from ENV only

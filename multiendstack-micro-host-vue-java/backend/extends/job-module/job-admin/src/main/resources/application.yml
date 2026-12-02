@@ -1,0 +1,3 @@
+# Optional job-admin service (scaffold). Enable when wiring scheduled jobs.
+server:
+  port: ${JOB_ADMIN_PORT:9004}

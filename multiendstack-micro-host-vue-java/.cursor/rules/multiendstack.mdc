@@ -1,0 +1,26 @@
+---
+description: multiendstack-micro-host-vue-java architecture+coding rules (micro-host/vue/java/element-plus)
+alwaysApply: true
+---
+
+# multiendstack-micro-host-vue-java — always on
+
+This repo is **micro-host + vue + java** (UI `element-plus`). Do not apply norms from other MultiEndStack combos.
+
+## Architecture
+- Kind: `micro-host`; default frontend port **5173**
+- Backend: Java / Spring Boot — backend/admin（Maven 多模块，`./mvnw`）
+- Facts: `multiendstack.preset.json` must stay vue/element-plus/micro-host/java
+- Micro-frontend host: keep sandbox child URL/origin allowlist; never forward credentials to child.
+
+## Coding MUST
+- **零字段映射（MUST）**：`v-model`/表单 state/请求体/响应读取/组件 props 一律后端原字段名与层级；禁止 alias→remap
+- **类型（MUST）**：本仓语言 ts；公共 API 显式类型；拒绝 `any` 绕过，未知用 `unknown` 收窄
+- **质量（MUST）**：不关闭 strict/lint/类型检查；不提交密钥；改动限于任务范围
+- **命名**：文件/符号跟邻接模块；新增管理页同步组件白名单与后端 PAGE_KEYS/权限
+- Vue：组合式逻辑可抽 composable；页面保持薄，请求进 `api/`，横切进 `utils/http`
+- 样式跟 `src/style` 与当前 UI token；不大面积引入无关设计系统
+- Java：新接口放既有 admin/modules 分层；Security + CSRF 与邻接 Controller 一致
+- SSE/异步须保留 Security 异步上下文；JSON 字段即契约，改名同步前端与 `docs/api.md`
+
+Follow root `AGENTS.md` for full combo norms. Human docs: `docs/`.

@@ -1,0 +1,18 @@
+---
+description: multiendstack-web-vue-node vue/web frontend coding standards (UI element-plus)
+globs: frontend/**/*.{ts,vue,js,css,scss}
+alwaysApply: false
+---
+
+# Frontend coding — multiendstack-web-vue-node
+
+Stack: **vue** · target **web** · UI **element-plus** · lang **ts**
+
+- Vue 3 **Composition API** + `<script setup>` 风格跟邻接文件
+- 目录：`frontend/src/views` 页面 · `router` · `store` · `layout` · `api/<module>` · `utils/http` · `ui`
+- UI 只经 `src/ui` 适配（当前 **element-plus**）；可切换 element-plus / ant-design / naive / arco / tdesign；业务页可直连当前库，禁止手写第二套皮肤
+- 跨目录导入用 `@/`；同目录可用相对路径
+- Web：Vite 代理 `/api`，会话 Cookie + 写请求 CSRF
+- HTTP only via project http helper; business APIs under `api/<module>/`
+- Zero field mapping: forms/payloads/props use backend names only
+- PC UI switch only via set-ui.mjs; allowed: element-plus, ant-design, naive, arco, tdesign; current: element-plus

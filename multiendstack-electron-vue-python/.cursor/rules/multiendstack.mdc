@@ -1,0 +1,26 @@
+---
+description: multiendstack-electron-vue-python architecture+coding rules (electron/vue/python/element-plus)
+alwaysApply: true
+---
+
+# multiendstack-electron-vue-python — always on
+
+This repo is **electron + vue + python** (UI `element-plus`). Do not apply norms from other MultiEndStack combos.
+
+## Architecture
+- Kind: `desktop`; default frontend port **5173**
+- Backend: Python（轻量 ASGI/脚本服务） — backend/server.py → app/
+- Facts: `multiendstack.preset.json` must stay vue/element-plus/electron/python
+- This is an Electron desktop combo — use desktop IPC/API bridge and desktop:* scripts.
+
+## Coding MUST
+- **零字段映射（MUST）**：`v-model`/表单 state/请求体/响应读取/组件 props 一律后端原字段名与层级；禁止 alias→remap
+- **类型（MUST）**：本仓语言 ts；公共 API 显式类型；拒绝 `any` 绕过，未知用 `unknown` 收窄
+- **质量（MUST）**：不关闭 strict/lint/类型检查；不提交密钥；改动限于任务范围
+- **命名**：文件/符号跟邻接模块；新增管理页同步组件白名单与后端 PAGE_KEYS/权限
+- Vue：组合式逻辑可抽 composable；页面保持薄，请求进 `api/`，横切进 `utils/http`
+- 样式跟 `src/style` 与当前 UI token；不大面积引入无关设计系统
+- Python：`app/handlers` · `service` · `security` · `config`/`db` 分层保持
+- 依赖以本仓清单为准；勿引入文档外全局包当默认可运行前提
+
+Follow root `AGENTS.md` for full combo norms. Human docs: `docs/`.

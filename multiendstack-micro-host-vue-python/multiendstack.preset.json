@@ -1,0 +1,12 @@
+{
+  "preset": "admin",
+  "frontend": "vue",
+  "ui": "element-plus",
+  "language": "ts",
+  "target": "micro-frontend",
+  "backend": "python",
+  "preferredPackageManager": "pnpm",
+  "preferredPackageManagerVersion": "10.28.2",
+  "microRole": "host",
+  "schemaVersion": 2
+}

@@ -1,0 +1,11 @@
+packages:
+  - frontend
+  - backend
+pmOnFail: ignore
+allowBuilds:
+  cypress: true
+  esbuild: true
+  msw: true
+  vue-demi: true
+overrides:
+  "minimatch@>=7.0.0": 11.0.8

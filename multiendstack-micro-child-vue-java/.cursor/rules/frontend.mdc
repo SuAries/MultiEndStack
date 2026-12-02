@@ -1,0 +1,20 @@
+---
+description: multiendstack-micro-child-vue-java vue/micro-child frontend coding standards (UI element-plus)
+globs: frontend/**/*.{ts,vue,js,css,scss}
+alwaysApply: false
+---
+
+# Frontend coding — multiendstack-micro-child-vue-java
+
+Stack: **vue** · target **micro-child** · UI **element-plus** · lang **ts**
+
+- Vue 3 **Composition API** + `<script setup>` 风格跟邻接文件
+- 目录：`frontend/src/views` 页面 · `router` · `store` · `layout` · `api/<module>` · `utils/http` · `ui`
+- UI 只经 `src/ui` 适配（当前 **element-plus**）；可切换 element-plus / ant-design / naive / arco / tdesign；业务页可直连当前库，禁止手写第二套皮肤
+- 跨目录导入用 `@/`；同目录可用相对路径
+- 微前端子应用：保留 `micro/child` 连接与卸载；默认端口 5174
+- HTTP only via project http helper; business APIs under `api/<module>/`
+- Zero field mapping: forms/payloads/props use backend names only
+- PC UI switch only via set-ui.mjs; allowed: element-plus, ant-design, naive, arco, tdesign; current: element-plus
+
+- Child: port 5174; preserve connectMicroChild unmount

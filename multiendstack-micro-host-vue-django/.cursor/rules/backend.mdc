@@ -1,0 +1,20 @@
+---
+description: multiendstack-micro-host-vue-django django backend coding standards (Django)
+globs: backend/**/*
+alwaysApply: false
+---
+
+# Backend coding — multiendstack-micro-host-vue-django
+
+Stack: **Django** (`django`)
+
+- Entry: backend/manage.py + apps/adminapi
+- Dev: `cd backend && python3 server.py（或文档所述 manage 命令）`
+- Data: settings 在 `config/settings.py`；业务在 `apps/adminapi`
+- URL 在 `apps/adminapi/urls.py` / `config/urls.py`
+- runtime 逻辑在 `apps/adminapi/runtime/`，与其它后端 API 字段对齐
+- 迁移与本地 DB 按 `docs/database.md` 与本仓 schema 处理
+- Django：URL 在 `apps/adminapi`/`config/urls`；runtime 逻辑在 `apps/adminapi/runtime/`
+- settings 只经本仓配置扩展；迁移/DB 跟 `docs/database.md` 与 schema
+- JSON field names are contracts; rename only with frontend + `docs/api.md`
+- Authz is server-side; CSRF on writes; secrets from ENV only

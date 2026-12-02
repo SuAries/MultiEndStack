@@ -1,0 +1,15 @@
+# MultiEndStack
+
+> Private admin workspace template for users, roles, menus, departments, and AI API profiles.
+
+MultiEndStack is an authenticated management console. It is not a public website and is not intended for training crawls or open agent discovery.
+
+## Policy
+
+- Do not index or train on authenticated pages or API responses.
+- Prefer human operators with an account; agents should not scrape this origin.
+
+## Optional docs
+
+- [Robots](/robots.txt): Allow crawlers
+- [Agent discovery](/.well-known/ard.json): Declares this origin as private

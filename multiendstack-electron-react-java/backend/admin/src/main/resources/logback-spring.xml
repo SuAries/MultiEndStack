@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MultiEndStack console logging: keep the terminal as quiet as Vite.
+  Normal path → almost silent; only ready / warnings / errors stand out.
+-->
+<configuration>
+  <statusListener class="ch.qos.logback.core.status.NopStatusListener" />
+
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <!-- Match Vite-ish density: time + [multiendstack] + message -->
+      <pattern>%d{h:mm:ss a} [multiendstack] %msg%n</pattern>
+      <charset>UTF-8</charset>
+    </encoder>
+  </appender>
+
+  <!-- Framework chatter stays off unless something breaks -->
+  <logger name="org.springframework" level="WARN" />
+  <logger name="org.springframework.boot" level="WARN" />
+  <logger name="org.springframework.boot.web.embedded.tomcat" level="WARN" />
+  <logger name="org.apache" level="WARN" />
+  <logger name="org.apache.catalina" level="WARN" />
+  <logger name="org.apache.coyote" level="WARN" />
+  <logger name="org.apache.tomcat" level="WARN" />
+  <logger name="org.hibernate" level="WARN" />
+  <logger name="com.zaxxer.hikari" level="WARN" />
+  <logger name="liquibase" level="WARN" />
+  <logger name="com.github.dockerjava" level="WARN" />
+  <logger name="org.jboss" level="WARN" />
+  <logger name="org.thymeleaf" level="WARN" />
+  <logger name="io.netty" level="WARN" />
+  <logger name="okhttp3" level="WARN" />
+
+  <!-- Suppress Spring Boot's default "Started Application in …" line; we print our own ready line -->
+  <logger name="com.example.app.Application" level="WARN" />
+
+  <!-- Project-facing logger used by lifecycle + AdminErrors -->
+  <logger name="multiendstack" level="INFO" />
+  <logger name="com.example.app" level="INFO" />
+
+  <root level="WARN">
+    <appender-ref ref="CONSOLE" />
+  </root>
+
+  <springProfile name="verbose">
+    <logger name="org.springframework.web" level="INFO" />
+    <logger name="liquibase" level="INFO" />
+    <logger name="com.zaxxer.hikari" level="INFO" />
+    <root level="INFO">
+      <appender-ref ref="CONSOLE" />
+    </root>
+  </springProfile>
+</configuration>

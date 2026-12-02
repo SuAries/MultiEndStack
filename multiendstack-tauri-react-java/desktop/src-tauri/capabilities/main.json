@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Only the local main window may call the constrained admin API proxy",
+  "windows": ["main"],
+  "local": true,
+  "permissions": ["allow-api-request"]
+}

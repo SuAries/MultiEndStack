@@ -1,0 +1,1 @@
+{"main":{"identifier":"main","description":"Only the local main window may call the constrained admin API proxy","local":true,"windows":["main"],"permissions":["allow-api-request"]}}

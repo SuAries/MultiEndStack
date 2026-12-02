@@ -1,0 +1,13 @@
+---
+description: multiendstack-tauri-react-python tauri desktop shell/IPC coding standards
+globs: desktop/**/*
+alwaysApply: false
+---
+
+# Desktop — multiendstack-tauri-react-python (tauri)
+
+- Business UI stays in `frontend/`; shell/IPC/policy in `desktop/`
+- Use `desktop:dev` / `desktop:build` / `desktop:start`
+- Backend via `MULTIENDSTACK_BACKEND_URL`; isolated cookie jar; proxy only canonical `/api/`
+- No arbitrary shell/fs plugins; keep sandbox/contextIsolation (Electron) or capability model (Tauri)
+- Do not persist session secrets in the renderer

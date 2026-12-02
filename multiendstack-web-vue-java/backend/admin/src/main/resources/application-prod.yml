@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${MULTIENDSTACK_DB_URL}
+    username: ${MULTIENDSTACK_DB_USERNAME}
+    password: ${MULTIENDSTACK_DB_PASSWORD}
+server:
+  address: ${MULTIENDSTACK_BIND_ADDRESS:0.0.0.0}
+  port: ${MULTIENDSTACK_BACKEND_PORT:${SERVER_PORT:8080}}
+  servlet:
+    session:
+      cookie:
+        secure: true
+multiendstack:
+  session:
+    store: ${MULTIENDSTACK_SESSION_STORE:jdbc}

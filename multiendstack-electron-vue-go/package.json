@@ -1,0 +1,47 @@
+{
+  "name": "multiendstack-electron-vue-go",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "cd backend && go run ./cmd/server",
+    "dev:frontend": "pnpm --dir frontend dev",
+    "dev": "node scripts/with-env.mjs --mode development -- concurrently -k -n backend,frontend -c blue,green \"pnpm run dev:backend\" \"pnpm run dev:frontend\"",
+    "dev:test": "node scripts/with-env.mjs --mode test -- concurrently -k -n backend,frontend -c blue,green \"pnpm run dev:backend\" \"pnpm run dev:frontend\"",
+    "dev:staging": "node scripts/with-env.mjs --mode staging -- concurrently -k -n backend,frontend -c blue,green \"pnpm run dev:backend\" \"pnpm run dev:frontend\"",
+    "check:frontend": "pnpm --dir frontend typecheck",
+    "check": "pnpm run check:frontend",
+    "test:frontend": "pnpm --dir frontend test",
+    "test": "pnpm run test:frontend",
+    "build:frontend": "pnpm --dir frontend build",
+    "build:frontend:staging": "pnpm --dir frontend build:staging",
+    "build:frontend:test": "pnpm --dir frontend build:test",
+    "build": "node scripts/with-env.mjs --mode production -- pnpm run build:frontend",
+    "build:staging": "node scripts/with-env.mjs --mode staging -- pnpm run build:frontend:staging",
+    "build:test": "node scripts/with-env.mjs --mode test -- pnpm run build:frontend:test",
+    "set-ui": "node scripts/set-ui.mjs",
+    "desktop:dev": "node desktop/run.mjs dev",
+    "desktop:build": "node desktop/run.mjs build",
+    "desktop:start": "node desktop/run.mjs start"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.1",
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0": "11.0.8"
+  },
+  "resolutions": {
+    "minimatch": "11.0.8"
+  },
+  "engines": {
+    "node": ">=22.13.0",
+    "pnpm": ">=9 <12"
+  },
+  "main": "desktop/main.cjs"
+}

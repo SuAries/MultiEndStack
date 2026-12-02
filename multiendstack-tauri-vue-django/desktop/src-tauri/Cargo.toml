@@ -1,0 +1,18 @@
+[package]
+name = "multiendstack-tauri-vue-django"
+version = "0.1.0"
+description = "MultiEndStack desktop admin"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.5", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "=0.12.28", default-features = false, features = ["rustls-tls", "cookies"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

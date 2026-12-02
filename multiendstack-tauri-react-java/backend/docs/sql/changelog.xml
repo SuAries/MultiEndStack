@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+  <property name="sessionBinaryType" value="BYTEA" dbms="postgresql"/>
+  <property name="sessionBinaryType" value="LONGBLOB" dbms="mysql"/>
+  <property name="sessionBinaryType" value="BLOB" dbms="h2"/>
+  <changeSet id="001-admin-schema" author="multiendstack">
+    <createTable tableName="os_user">
+      <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="username" type="VARCHAR(64)"><constraints nullable="false" unique="true"/></column>
+      <column name="display_name" type="VARCHAR(80)"><constraints nullable="false"/></column>
+      <column name="email" type="VARCHAR(160)"><constraints nullable="false"/></column>
+      <column name="password_hash" type="VARCHAR(100)"><constraints nullable="false"/></column>
+      <column name="enabled" type="BOOLEAN"><constraints nullable="false"/></column>
+      <column name="auth_version" type="INT"><constraints nullable="false"/></column>
+      <column name="created_at" type="VARCHAR(35)"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_role">
+      <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="code" type="VARCHAR(64)"><constraints nullable="false" unique="true"/></column>
+      <column name="name" type="VARCHAR(80)"><constraints nullable="false"/></column>
+      <column name="built_in" type="BOOLEAN"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_permission">
+      <column name="code" type="VARCHAR(64)"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="name" type="VARCHAR(80)"><constraints nullable="false"/></column>
+      <column name="module" type="VARCHAR(40)"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_user_role">
+      <column name="user_id" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="role_id" type="BIGINT"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_role_permission">
+      <column name="role_id" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="permission_code" type="VARCHAR(64)"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_menu">
+      <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="parent_id" type="BIGINT"/>
+      <column name="path" type="VARCHAR(100)"><constraints nullable="false" unique="true"/></column>
+      <column name="title" type="VARCHAR(80)"><constraints nullable="false"/></column>
+      <column name="icon" type="VARCHAR(40)"><constraints nullable="false"/></column>
+      <column name="permission" type="VARCHAR(64)"/>
+      <column name="sort_order" type="INT"><constraints nullable="false"/></column>
+      <column name="visible" type="BOOLEAN"><constraints nullable="false"/></column>
+      <column name="page_key" type="VARCHAR(30)"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_page_setting">
+      <column name="user_id" type="BIGINT"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="theme" type="VARCHAR(10)"><constraints nullable="false"/></column>
+      <column name="accent" type="VARCHAR(7)"><constraints nullable="false"/></column>
+      <column name="layout" type="VARCHAR(12)"><constraints nullable="false"/></column>
+      <column name="tags" type="BOOLEAN"><constraints nullable="false"/></column>
+      <column name="dense" type="BOOLEAN"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_audit">
+      <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="actor" type="VARCHAR(64)"><constraints nullable="false"/></column>
+      <column name="action" type="VARCHAR(80)"><constraints nullable="false"/></column>
+      <column name="target" type="VARCHAR(128)"><constraints nullable="false"/></column>
+      <column name="created_at" type="VARCHAR(35)"><constraints nullable="false"/></column>
+    </createTable>
+    <addPrimaryKey tableName="os_user_role" columnNames="user_id,role_id" constraintName="pk_os_user_role"/>
+    <addPrimaryKey tableName="os_role_permission" columnNames="role_id,permission_code" constraintName="pk_os_role_permission"/>
+    <addForeignKeyConstraint baseTableName="os_user_role" baseColumnNames="user_id" referencedTableName="os_user" referencedColumnNames="id" constraintName="fk_os_user_role_user_id" onDelete="CASCADE"/>
+    <addForeignKeyConstraint baseTableName="os_user_role" baseColumnNames="role_id" referencedTableName="os_role" referencedColumnNames="id" constraintName="fk_os_user_role_role_id" onDelete="CASCADE"/>
+    <addForeignKeyConstraint baseTableName="os_role_permission" baseColumnNames="role_id" referencedTableName="os_role" referencedColumnNames="id" constraintName="fk_os_role_permission_role_id" onDelete="CASCADE"/>
+    <addForeignKeyConstraint baseTableName="os_role_permission" baseColumnNames="permission_code" referencedTableName="os_permission" referencedColumnNames="code" constraintName="fk_os_role_permission_permission_code" onDelete="RESTRICT"/>
+    <addForeignKeyConstraint baseTableName="os_menu" baseColumnNames="parent_id" referencedTableName="os_menu" referencedColumnNames="id" constraintName="fk_os_menu_parent_id" onDelete="RESTRICT"/>
+    <addForeignKeyConstraint baseTableName="os_page_setting" baseColumnNames="user_id" referencedTableName="os_user" referencedColumnNames="id" constraintName="fk_os_page_setting_user_id" onDelete="CASCADE"/>
+    <rollback>
+      <dropTable tableName="os_audit"/>
+      <dropTable tableName="os_page_setting"/>
+      <dropTable tableName="os_menu"/>
+      <dropTable tableName="os_role_permission"/>
+      <dropTable tableName="os_user_role"/>
+      <dropTable tableName="os_permission"/>
+      <dropTable tableName="os_role"/>
+      <dropTable tableName="os_user"/>
+    </rollback>
+  </changeSet>
+  <changeSet id="002-shared-security" author="multiendstack">
+    <createTable tableName="os_security_lock">
+      <column name="id" type="INT"><constraints primaryKey="true" nullable="false"/></column>
+    </createTable>
+    <insert tableName="os_security_lock"><column name="id" valueNumeric="1"/></insert>
+    <insert tableName="os_security_lock"><column name="id" valueNumeric="2"/></insert>
+    <createTable tableName="OS_SESSION">
+      <column name="PRIMARY_ID" type="CHAR(36)"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="SESSION_ID" type="CHAR(36)"><constraints nullable="false"/></column>
+      <column name="CREATION_TIME" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="LAST_ACCESS_TIME" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="MAX_INACTIVE_INTERVAL" type="INT"><constraints nullable="false"/></column>
+      <column name="EXPIRY_TIME" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="PRINCIPAL_NAME" type="VARCHAR(100)"/>
+    </createTable>
+    <createIndex tableName="OS_SESSION" indexName="OS_SESSION_IX1" unique="true"><column name="SESSION_ID"/></createIndex>
+    <createIndex tableName="OS_SESSION" indexName="OS_SESSION_IX2"><column name="EXPIRY_TIME"/></createIndex>
+    <createIndex tableName="OS_SESSION" indexName="OS_SESSION_IX3"><column name="PRINCIPAL_NAME"/></createIndex>
+    <createTable tableName="OS_SESSION_ATTRIBUTES">
+      <column name="SESSION_PRIMARY_ID" type="CHAR(36)"><constraints nullable="false"/></column>
+      <column name="ATTRIBUTE_NAME" type="VARCHAR(200)"><constraints nullable="false"/></column>
+      <column name="ATTRIBUTE_BYTES" type="${sessionBinaryType}"><constraints nullable="false"/></column>
+    </createTable>
+    <addPrimaryKey tableName="OS_SESSION_ATTRIBUTES" columnNames="SESSION_PRIMARY_ID,ATTRIBUTE_NAME" constraintName="OS_SESSION_ATTRIBUTES_PK"/>
+    <addForeignKeyConstraint baseTableName="OS_SESSION_ATTRIBUTES" baseColumnNames="SESSION_PRIMARY_ID" referencedTableName="OS_SESSION" referencedColumnNames="PRIMARY_ID" constraintName="OS_SESSION_ATTRIBUTES_FK" onDelete="CASCADE"/>
+    <createTable tableName="os_login_attempt">
+      <column name="attempt_key" type="VARCHAR(64)"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="failures" type="INT"><constraints nullable="false"/></column>
+      <column name="window_start" type="BIGINT"><constraints nullable="false"/></column>
+    </createTable>
+    <createIndex tableName="os_login_attempt" indexName="os_login_attempt_expiry"><column name="window_start"/></createIndex>
+    <rollback>
+      <dropTable tableName="os_login_attempt"/>
+      <dropTable tableName="OS_SESSION_ATTRIBUTES"/>
+      <dropTable tableName="OS_SESSION"/>
+      <dropTable tableName="os_security_lock"/>
+    </rollback>
+  </changeSet>
+  <changeSet id="003-pc-system-extension" author="multiendstack">
+    <createTable tableName="os_department">
+      <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="parent_id" type="BIGINT"/>
+      <column name="name" type="VARCHAR(100)"><constraints nullable="false"/></column>
+      <column name="sort_order" type="INT"><constraints nullable="false"/></column>
+      <column name="enabled" type="BOOLEAN"><constraints nullable="false"/></column>
+      <column name="leader" type="VARCHAR(80)"><constraints nullable="false"/></column>
+      <column name="phone" type="VARCHAR(32)"><constraints nullable="false"/></column>
+      <column name="email" type="VARCHAR(254)"><constraints nullable="false"/></column>
+      <column name="remark" type="VARCHAR(500)"><constraints nullable="false"/></column>
+      <column name="created_at" type="VARCHAR(35)"><constraints nullable="false"/></column>
+    </createTable>
+    <addForeignKeyConstraint baseTableName="os_department" baseColumnNames="parent_id" referencedTableName="os_department" referencedColumnNames="id" constraintName="fk_os_department_parent_id" onDelete="RESTRICT"/>
+    <createIndex tableName="os_department" indexName="os_department_parent_idx"><column name="parent_id"/></createIndex>
+    <addColumn tableName="os_user">
+      <column name="phone" type="VARCHAR(32)" defaultValue=""><constraints nullable="false"/></column>
+      <column name="gender" type="VARCHAR(10)" defaultValue="unknown"><constraints nullable="false"/></column>
+      <column name="dept_id" type="BIGINT"/>
+      <column name="remark" type="VARCHAR(500)" defaultValue=""><constraints nullable="false"/></column>
+      <column name="avatar" type="VARCHAR(40)" defaultValue=""><constraints nullable="false"/></column>
+    </addColumn>
+    <addForeignKeyConstraint baseTableName="os_user" baseColumnNames="dept_id" referencedTableName="os_department" referencedColumnNames="id" constraintName="fk_os_user_dept_id" onDelete="RESTRICT"/>
+    <createIndex tableName="os_user" indexName="os_user_department_idx"><column name="dept_id"/></createIndex>
+    <addColumn tableName="os_role">
+      <column name="enabled" type="BOOLEAN" defaultValueBoolean="true"><constraints nullable="false"/></column>
+      <column name="remark" type="VARCHAR(500)" defaultValue=""><constraints nullable="false"/></column>
+      <column name="created_at" type="VARCHAR(35)" defaultValue=""><constraints nullable="false"/></column>
+    </addColumn>
+    <addColumn tableName="os_menu">
+      <column name="type" type="VARCHAR(20)" defaultValue="page"><constraints nullable="false"/></column>
+      <column name="meta" type="VARCHAR(4000)" defaultValue="{}"><constraints nullable="false"/></column>
+    </addColumn>
+    <createTable tableName="os_role_menu">
+      <column name="role_id" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="menu_id" type="BIGINT"><constraints nullable="false"/></column>
+    </createTable>
+    <addPrimaryKey tableName="os_role_menu" columnNames="role_id,menu_id" constraintName="pk_os_role_menu"/>
+    <addForeignKeyConstraint baseTableName="os_role_menu" baseColumnNames="role_id" referencedTableName="os_role" referencedColumnNames="id" constraintName="fk_os_role_menu_role_id" onDelete="CASCADE"/>
+    <addForeignKeyConstraint baseTableName="os_role_menu" baseColumnNames="menu_id" referencedTableName="os_menu" referencedColumnNames="id" constraintName="fk_os_role_menu_menu_id" onDelete="CASCADE"/>
+    <rollback>
+      <dropTable tableName="os_role_menu"/>
+      <dropColumn tableName="os_menu" columnName="type"/>
+      <dropColumn tableName="os_menu" columnName="meta"/>
+      <dropColumn tableName="os_role" columnName="enabled"/>
+      <dropColumn tableName="os_role" columnName="remark"/>
+      <dropColumn tableName="os_role" columnName="created_at"/>
+      <dropForeignKeyConstraint baseTableName="os_user" constraintName="fk_os_user_dept_id"/>
+      <dropIndex tableName="os_user" indexName="os_user_department_idx"/>
+      <dropColumn tableName="os_user" columnName="phone"/>
+      <dropColumn tableName="os_user" columnName="gender"/>
+      <dropColumn tableName="os_user" columnName="dept_id"/>
+      <dropColumn tableName="os_user" columnName="remark"/>
+      <dropColumn tableName="os_user" columnName="avatar"/>
+      <dropTable tableName="os_department"/>
+    </rollback>
+  </changeSet>
+  <changeSet id="003-pc-system-data" author="multiendstack">
+    <sql>INSERT INTO os_permission (code, name, module) SELECT 'departments:read', '查看部门', '部门管理' WHERE NOT EXISTS (SELECT 1 FROM os_permission WHERE code='departments:read');</sql>
+    <sql>INSERT INTO os_permission (code, name, module) SELECT 'departments:write', '配置部门', '部门管理' WHERE NOT EXISTS (SELECT 1 FROM os_permission WHERE code='departments:write');</sql>
+    <sql>INSERT INTO os_permission (code, name, module) SELECT 'departments:delete', '删除部门', '部门管理' WHERE NOT EXISTS (SELECT 1 FROM os_permission WHERE code='departments:delete');</sql>
+    <sql>INSERT INTO os_role_permission (role_id, permission_code) SELECT r.id, p.code FROM os_role r CROSS JOIN (SELECT 'departments:read' AS code UNION ALL SELECT 'departments:write' UNION ALL SELECT 'departments:delete') p WHERE r.code='admin' AND NOT EXISTS (SELECT 1 FROM os_role_permission x WHERE x.role_id=r.id AND x.permission_code=p.code);</sql>
+    <sql>UPDATE os_menu SET title='角色管理' WHERE path='/system/roles' AND title='角色权限';</sql>
+    <sql>UPDATE os_menu SET title='菜单管理' WHERE path='/system/menus' AND title='路由与菜单';</sql>
+    <rollback/>
+  </changeSet>
+  <changeSet id="003-pc-system-departments-menu" author="multiendstack">
+    <preConditions onFail="MARK_RAN"><sqlCheck expectedResult="0">SELECT COUNT(*) FROM os_menu WHERE path='/system/departments'</sqlCheck></preConditions>
+    <insert tableName="os_menu">
+      <column name="path" value="/system/departments"/>
+      <column name="title" value="部门管理"/>
+      <column name="icon" value="folder"/>
+      <column name="permission" value="departments:read"/>
+      <column name="sort_order" valueNumeric="45"/>
+      <column name="visible" valueBoolean="true"/>
+      <column name="page_key" value="departments"/>
+      <column name="type" value="page"/>
+      <column name="meta" value="{}"/>
+    </insert>
+    <rollback/>
+  </changeSet>
+  <changeSet id="003-pc-system-default-department" author="multiendstack">
+    <preConditions onFail="MARK_RAN"><sqlCheck expectedResult="0">SELECT COUNT(*) FROM os_department</sqlCheck></preConditions>
+    <insert tableName="os_department">
+      <column name="id" valueNumeric="1"/>
+      <column name="name" value="默认部门"/>
+      <column name="sort_order" valueNumeric="10"/>
+      <column name="enabled" valueBoolean="true"/>
+      <column name="leader" value=""/>
+      <column name="phone" value=""/>
+      <column name="email" value=""/>
+      <column name="remark" value=""/>
+      <column name="created_at" value="2026-01-01T00:00:00.000Z"/>
+    </insert>
+    <rollback/>
+  </changeSet>
+  <changeSet id="004-ai-profiles" author="multiendstack">
+    <preConditions onFail="MARK_RAN"><not><tableExists tableName="os_ai_profile"/></not></preConditions>
+    <createTable tableName="os_ai_profile">
+      <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="user_id" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="name" type="VARCHAR(80)"><constraints nullable="false"/></column>
+      <column name="provider_id" type="VARCHAR(40)"><constraints nullable="false"/></column>
+      <column name="base_url" type="VARCHAR(500)"><constraints nullable="false"/></column>
+      <column name="api_key" type="VARCHAR(500)"><constraints nullable="false"/></column>
+      <column name="model" type="VARCHAR(120)"><constraints nullable="false"/></column>
+      <column name="system_prompt" type="VARCHAR(4000)"><constraints nullable="false"/></column>
+      <column name="environment_tag" type="VARCHAR(20)"><constraints nullable="false"/></column>
+      <column name="enabled" type="BOOLEAN"><constraints nullable="false"/></column>
+      <column name="is_default" type="BOOLEAN"><constraints nullable="false"/></column>
+      <column name="note" type="VARCHAR(500)"><constraints nullable="false"/></column>
+      <column name="updated_at" type="VARCHAR(35)"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_ai_active">
+      <column name="user_id" type="BIGINT"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="active_profile_id" type="BIGINT"/>
+    </createTable>
+    <addForeignKeyConstraint baseTableName="os_ai_profile" baseColumnNames="user_id" referencedTableName="os_user" referencedColumnNames="id" constraintName="fk_os_ai_profile_user_id" onDelete="CASCADE"/>
+    <addForeignKeyConstraint baseTableName="os_ai_active" baseColumnNames="user_id" referencedTableName="os_user" referencedColumnNames="id" constraintName="fk_os_ai_active_user_id" onDelete="CASCADE"/>
+    <addForeignKeyConstraint baseTableName="os_ai_active" baseColumnNames="active_profile_id" referencedTableName="os_ai_profile" referencedColumnNames="id" constraintName="fk_os_ai_active_profile_id" onDelete="SET NULL"/>
+    <createIndex tableName="os_ai_profile" indexName="os_ai_profile_user_idx"><column name="user_id"/></createIndex>
+    <sql>INSERT INTO os_permission(code,name,module) SELECT 'ai:read','查看 AI 接口','AI 接口' WHERE NOT EXISTS (SELECT 1 FROM os_permission WHERE code='ai:read');</sql>
+    <sql>INSERT INTO os_permission(code,name,module) SELECT 'ai:write','配置 AI 接口','AI 接口' WHERE NOT EXISTS (SELECT 1 FROM os_permission WHERE code='ai:write');</sql>
+    <sql>INSERT INTO os_role_permission(role_id,permission_code) SELECT r.id,p.code FROM os_role r CROSS JOIN (SELECT 'ai:read' AS code UNION ALL SELECT 'ai:write') p WHERE r.code='admin' AND NOT EXISTS (SELECT 1 FROM os_role_permission x WHERE x.role_id=r.id AND x.permission_code=p.code);</sql>
+    <rollback>
+      <dropTable tableName="os_ai_active"/>
+      <dropTable tableName="os_ai_profile"/>
+    </rollback>
+  </changeSet>
+  <changeSet id="005-ai-studio" author="multiendstack">
+    <preConditions onFail="MARK_RAN"><not><tableExists tableName="os_ai_prompt"/></not></preConditions>
+    <createTable tableName="os_ai_prompt">
+      <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="user_id" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="name" type="VARCHAR(80)"><constraints nullable="false"/></column>
+      <column name="content" type="VARCHAR(4000)"><constraints nullable="false"/></column>
+      <column name="variables_json" type="VARCHAR(4000)"><constraints nullable="false"/></column>
+      <column name="updated_at" type="VARCHAR(35)"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_ai_knowledge">
+      <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="user_id" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="name" type="VARCHAR(80)"><constraints nullable="false"/></column>
+      <column name="source_uri" type="VARCHAR(500)"><constraints nullable="false"/></column>
+      <column name="note" type="VARCHAR(500)"><constraints nullable="false"/></column>
+      <column name="updated_at" type="VARCHAR(35)"><constraints nullable="false"/></column>
+    </createTable>
+    <createTable tableName="os_ai_call">
+      <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+      <column name="user_id" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="profile_id" type="BIGINT"/>
+      <column name="prompt_id" type="BIGINT"/>
+      <column name="model" type="VARCHAR(120)"><constraints nullable="false"/></column>
+      <column name="status" type="VARCHAR(40)"><constraints nullable="false"/></column>
+      <column name="latency_ms" type="BIGINT"><constraints nullable="false"/></column>
+      <column name="error_message" type="VARCHAR(500)"/>
+      <column name="created_at" type="VARCHAR(35)"><constraints nullable="false"/></column>
+    </createTable>
+    <addForeignKeyConstraint baseTableName="os_ai_prompt" baseColumnNames="user_id" referencedTableName="os_user" referencedColumnNames="id" constraintName="fk_os_ai_prompt_user_id" onDelete="CASCADE"/>
+    <addForeignKeyConstraint baseTableName="os_ai_knowledge" baseColumnNames="user_id" referencedTableName="os_user" referencedColumnNames="id" constraintName="fk_os_ai_knowledge_user_id" onDelete="CASCADE"/>
+    <addForeignKeyConstraint baseTableName="os_ai_call" baseColumnNames="user_id" referencedTableName="os_user" referencedColumnNames="id" constraintName="fk_os_ai_call_user_id" onDelete="CASCADE"/>
+    <addForeignKeyConstraint baseTableName="os_ai_call" baseColumnNames="profile_id" referencedTableName="os_ai_profile" referencedColumnNames="id" constraintName="fk_os_ai_call_profile_id" onDelete="SET NULL"/>
+    <addForeignKeyConstraint baseTableName="os_ai_call" baseColumnNames="prompt_id" referencedTableName="os_ai_prompt" referencedColumnNames="id" constraintName="fk_os_ai_call_prompt_id" onDelete="SET NULL"/>
+    <createIndex tableName="os_ai_prompt" indexName="os_ai_prompt_user_idx"><column name="user_id"/></createIndex>
+    <createIndex tableName="os_ai_knowledge" indexName="os_ai_knowledge_user_idx"><column name="user_id"/></createIndex>
+    <createIndex tableName="os_ai_call" indexName="os_ai_call_user_idx"><column name="user_id"/></createIndex>
+    <rollback>
+      <dropTable tableName="os_ai_call"/>
+      <dropTable tableName="os_ai_knowledge"/>
+      <dropTable tableName="os_ai_prompt"/>
+    </rollback>
+  </changeSet>
+</databaseChangeLog>

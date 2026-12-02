@@ -1,0 +1,6 @@
+[project]
+name = "multiendstack-electron-react-django-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "MultiEndStack Django-wrapped SQLite admin backend"
+dependencies = ["Django>=5.1,<6"]

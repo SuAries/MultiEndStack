@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: multiendstack-web-react-java
+  main:
+    banner-mode: "off"
+  datasource:
+    url: ${MULTIENDSTACK_DB_URL:jdbc:h2:file:./data/multiendstack;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${MULTIENDSTACK_DB_USERNAME:sa}
+    password: ${MULTIENDSTACK_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+  liquibase:
+    change-log: classpath:db/changelog.xml
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+logging:
+  # Default console is intentionally quiet (see logback-spring.xml).
+  # Activate verbose Spring/Liquibase chatter with: --spring.profiles.active=verbose
+  level:
+    root: WARN
+    multiendstack: INFO
+    com.example.app: INFO
+server:
+  # Local default 8088 (8080 is often occupied). Override with MULTIENDSTACK_BACKEND_PORT / SERVER_PORT.
+  address: ${MULTIENDSTACK_BIND_ADDRESS:127.0.0.1}
+  port: ${MULTIENDSTACK_BACKEND_PORT:${SERVER_PORT:8088}}
+  error:
+    include-message: never
+    include-stacktrace: never
+  servlet:
+    session:
+      timeout: 2h
+      cookie:
+        name: ${MULTIENDSTACK_COOKIE_NAME:JSESSIONID}
+        http-only: true
+        same-site: lax
+        secure: ${MULTIENDSTACK_COOKIE_SECURE:false}
+multiendstack:
+  session:
+    store: ${MULTIENDSTACK_SESSION_STORE:memory}
+  bootstrap:
+    username: ${MULTIENDSTACK_ADMIN_USERNAME:admin}
+    password: ${MULTIENDSTACK_ADMIN_PASSWORD:123456}

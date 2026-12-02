@@ -1,0 +1,19 @@
+---
+description: multiendstack-micro-host-react-java react/micro-host frontend coding standards (UI ant-design)
+globs: frontend/**/*.{ts,tsx,js,jsx,css,scss}
+alwaysApply: false
+---
+
+# Frontend coding — multiendstack-micro-host-react-java
+
+Stack: **react** · target **micro-host** · UI **ant-design** · lang **ts**
+
+- React 函数组件 + hooks；跟邻接文件，不混用 class 组件范式
+- 目录：`frontend/src/views` · 路由入口 · `store` · `api/<module>` · `utils/http` · `ui`
+- UI 只经 `src/ui`（当前 **ant-design**）；可切换 ant-design / arco / tdesign
+- Web：Browser 路由 + Vite `/api` 代理
+- HTTP only via project http helper; business APIs under `api/<module>/`
+- Zero field mapping: forms/payloads/props use backend names only
+- PC UI switch only via set-ui.mjs; allowed: ant-design, arco, tdesign; current: ant-design
+
+- Host: exact child origin allowlist; never forward credentials
