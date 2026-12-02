@@ -19,15 +19,12 @@ cd multiendstack-micro-child-react-django
 环境：Node.js **22.13+**。推荐 pnpm。在**本组合目录**内执行：
 
 ```sh
-cp .env.development.example .env.development
-cp config/backend.env.development.example config/backend.env.development
-cp frontend/.env.development.example frontend/.env.development
 pnpm install
 pnpm dev
 ```
 
 浏览器打开：http://127.0.0.1:5173  
-默认账号：`admin` / `123456`。
+默认账号：`admin` / `123456`。本机密钥写 `*.local`（已 gitignore）。
 
 | 命令 | 作用 |
 | --- | --- |
@@ -52,11 +49,12 @@ pnpm dev
 ├── scripts/with-env.mjs  # 按环境加载根/后端 ENV
 ├── scripts/set-ui.mjs
 ├── config/ docs/ deploy/
-├── .env.example
-├── .env.development.example
-├── .env.test.example
-├── .env.staging.example
-└── .env.production.example
+├── .env                         # ENV 总表（IDE 可展开 ↓）
+│   ├── .env.development         # 开发
+│   ├── .env.test                # 测试
+│   ├── .env.staging             # 预生产
+│   └── .env.production          # 线上
+└── .vscode/settings.json        # 文件嵌套：展开 .env 见四环境
 ```
 
 ## 更换 UI（PC）
@@ -71,8 +69,8 @@ Vue 可选：element-plus / ant-design / naive / arco / tdesign；React 可选�
 
 ## ENV
 
-按环境复制模板：`development` / `test` / `staging` / `production`（根目录、`frontend/`、`config/backend.env*.example`、`config/deploy.env*.example`）。  
-详见 `docs/environment.md`。
+根目录 / `frontend/` / `config/` 各有一份 `.env` **总表**；在 Cursor/VS Code 中展开即可看到 **开发 / 测试 / 预生产 / 线上**。  
+密钥写 `*.local`，详见 `docs/environment.md`。
 
 ## 文档
 

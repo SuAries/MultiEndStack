@@ -1,0 +1,10 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    ".env": ".env.development,.env.test,.env.staging,.env.production,.env.local,.env.*.local,.env.micro,.env.*",
+    "backend.env": "backend.env.development,backend.env.test,backend.env.staging,backend.env.production,backend.env.local,backend.env.*.local,backend.env.*",
+    "deploy.env": "deploy.env.staging,deploy.env.production,deploy.env.local,deploy.env.*.local,deploy.env.*",
+    "desktop.env": "desktop.env.local,desktop.env.*"
+  }
+}

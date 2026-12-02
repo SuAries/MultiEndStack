@@ -21,7 +21,7 @@
 - `backend/src/routes.mjs` / `service.mjs` — API
 - `backend/src/security.mjs` — 会话与 CSRF
 - `desktop/` — Tauri 壳与 runner
-- `config/desktop.env.example`
+- `config/desktop.env`
 
 ## 硬约束
 

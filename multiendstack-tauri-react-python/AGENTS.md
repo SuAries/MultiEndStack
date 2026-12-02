@@ -21,7 +21,7 @@
 - `backend/app/handlers.py` / `service.py` — API
 - `backend/app/security.py` — 鉴权
 - `desktop/` — Tauri 壳与 runner
-- `config/desktop.env.example`
+- `config/desktop.env`
 
 ## 硬约束
 

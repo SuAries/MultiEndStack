@@ -11,18 +11,15 @@
 
 ## 本地运行
 
-准备 Node.js 22.13+（Java 后端另需 JDK 17+）。推荐先按环境复制模板（详见 [environment.md](environment.md)）：
+准备 Node.js 22.13+（Java 后端另需 JDK 17+）。仓内已含 `.env` / `.env.development` 等四套环境（详见 [environment.md](environment.md)）：
 
 ```sh
-cp .env.development.example .env.development
-cp config/backend.env.development.example config/backend.env.development
-cp frontend/.env.development.example frontend/.env.development
 pnpm install
-export MULTIENDSTACK_ADMIN_PASSWORD='123456'  # 可省略
+export MULTIENDSTACK_ADMIN_PASSWORD='123456'  # 可省略；本机密钥写 *.local
 pnpm run dev
 ```
 
-另有 `test` / `staging` / `production` 对应 `*.example`。根脚本经 `scripts/with-env.mjs` 注入后端变量；Vite 按 `--mode` 读取 `frontend/.env*`。
+另有 `test` / `staging` / `production`。根脚本经 `scripts/with-env.mjs` 注入后端变量；Vite 按 `--mode` 读取 `frontend/.env*`。
 
 PowerShell：
 
@@ -70,4 +67,4 @@ pnpm install
 | `MULTIENDSTACK_BIND_ADDRESS` | Java 绑定地址，开发缺省 127.0.0.1 |
 | `MULTIENDSTACK_COOKIE_SECURE` | 开发 HTTP 保持 false |
 
-`config/backend.env.example` 提供字段示例。不要把填写真实密码的文件提交到代码仓库。
+`config/backend.env` 提供字段默认值。真实密码请写到 `*.local` 或密钥库，不要提交。

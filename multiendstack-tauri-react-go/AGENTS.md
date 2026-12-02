@@ -21,7 +21,7 @@
 - `backend/internal/app/` — HTTP / 业务
 - `backend/internal/store/` — 持久化
 - `desktop/` — Tauri 壳与 runner
-- `config/desktop.env.example`
+- `config/desktop.env`
 
 ## 硬约束
 

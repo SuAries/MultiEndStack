@@ -21,7 +21,7 @@
 - `backend/src/routes.mjs` / `service.mjs` — API
 - `backend/src/security.mjs` — 会话与 CSRF
 - `frontend/micro-host.html` + `src/micro/host.*`
-- `frontend/.env.micro.example`
+- `frontend/.env.micro`
 - `frontend/public/micro-apps.json`（可选注册表）
 - `multiendstack.target.json` — microRole=host
 
@@ -70,7 +70,7 @@ pnpm install
 
 ## 微前端 Host 联调
 
-1. 复制 `frontend/.env.micro.example` → `frontend/.env.local`，指向 Child。
+1. 编辑 `frontend/.env.micro`（或 `frontend/.env.local`），指向 Child。
 2. 启动本仓（5173）与 Child 仓（5174）。
 3. 登录后打开 micro-host 工作台验证挂载/通信。
 

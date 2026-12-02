@@ -21,7 +21,7 @@
 - `backend/apps/adminapi/` — 管理 API
 - `backend/apps/adminapi/runtime/` — 运行时服务
 - `desktop/` — Tauri 壳与 runner
-- `config/desktop.env.example`
+- `config/desktop.env`
 
 ## 硬约束
 

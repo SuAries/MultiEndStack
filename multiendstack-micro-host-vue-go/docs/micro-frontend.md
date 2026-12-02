@@ -2,7 +2,7 @@
 
 This application was created as a host. It builds and deploys independently and retains all existing admin pages, login, CSRF and backend permissions.
 
-Open /micro-host.html after logging into the management app. Copy frontend/.env.micro.example to frontend/.env.local and set VITE_MICRO_CHILD_URL plus the exact VITE_MICRO_ALLOWED_ORIGIN for the trusted child deployment. The default child is http://127.0.0.1:5174/. The host uses @micro-zoe/micro-app in iframe sandbox mode, the official Vite integration. The workbench exposes mount, destroy/unmount, navigation to /profile, lifecycle status and scoped context communication. It cleans up the child and listeners when the page closes. Both index.html and micro-host.html are built by Vite.
+Open /micro-host.html after logging into the management app. Edit frontend/.env.micro (or frontend/.env.local) and set VITE_MICRO_CHILD_URL plus the exact VITE_MICRO_ALLOWED_ORIGIN for the trusted child deployment. The default child is http://127.0.0.1:5174/. The host uses @micro-zoe/micro-app in iframe sandbox mode, the official Vite integration. The workbench exposes mount, destroy/unmount, navigation to /profile, lifecycle status and scoped context communication. It cleans up the child and listeners when the page closes. Both index.html and micro-host.html are built by Vite.
 
 ## 子应用只读注册表（可选）
 

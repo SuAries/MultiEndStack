@@ -21,7 +21,7 @@
 - `backend/app/handlers.py` / `service.py` — API
 - `backend/app/security.py` — 鉴权
 - `desktop/` — Electron main/preload/runner
-- `config/desktop.env.example`
+- `config/desktop.env`
 
 ## 硬约束
 
@@ -72,7 +72,7 @@ pnpm install
 
 1. 后端就绪后执行 `pnpm desktop:dev`。
 2. 打包：`pnpm desktop:build` 再 `pnpm desktop:start`。
-3. 环境变量见 `config/desktop.env.example`。
+3. 环境变量见 `config/desktop.env`。
 
 完成标准：沙箱窗口内登录成功，网络面板无绕过代理的裸后端跨域方案。
 

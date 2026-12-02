@@ -17,9 +17,6 @@ cd multiendstack-electron-react-django
 环境：Node.js **22.13+**（Java 组合另需 JDK 17+），推荐 pnpm。
 
 ```sh
-cp .env.development.example .env.development
-cp config/backend.env.development.example config/backend.env.development
-cp frontend/.env.development.example frontend/.env.development
 pnpm install
 pnpm dev
 ```

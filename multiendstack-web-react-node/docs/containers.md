@@ -1,6 +1,6 @@
 # 原生后端容器样例
 
-先在项目根执行 `pnpm build`（或按 Dockerfile 所需准备 `dist/`）。在项目根目录使用 `docker build -f deploy/Dockerfile -t multiendstack-web-react-node-local:0.1.0 .`，只构建本机镜像，不上传 registry。复制 config/deploy.env.example 为私有 deploy.env 并设置首次管理员密码；然后 `docker compose --env-file config/deploy.env -f deploy/compose.app.yml up -d --build`。浏览器访问 http://127.0.0.1:18080。本地 HTTP 保持 Secure Cookie=false；正式 HTTPS 入口应启用。
+先在项目根执行 `pnpm build`（或按 Dockerfile 所需准备 `dist/`）。在项目根目录使用 `docker build -f deploy/Dockerfile -t multiendstack-web-react-node-local:0.1.0 .`，只构建本机镜像，不上传 registry。在 `config/deploy.env.staging`（或 `deploy.env*.local`）设置首次管理员密码；然后 `docker compose --env-file config/deploy.env.staging -f deploy/compose.app.yml up -d --build`。浏览器访问 http://127.0.0.1:18080。本地 HTTP 保持 Secure Cookie=false；正式 HTTPS 入口应启用。
 
 镜像使用 Node 官方固定版本，直接复制已构建的脚本、结构和静态文件，以 UID 10001 运行。SQLite 数据保存在 /app/data 的独立命名卷，root 文件系统只读；环境密码不放镜像。普通 down 保留数据卷；不要对业务卷随意执行 down --volumes。
 

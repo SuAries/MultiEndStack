@@ -21,7 +21,7 @@
 - `backend/modules/` — 业务模块
 - `backend/docs/sql/` — schema / changelog
 - `desktop/` — Tauri 壳与 runner
-- `config/desktop.env.example`
+- `config/desktop.env`
 
 ## 硬约束
 

@@ -6,10 +6,9 @@
 
 ```sh
 pnpm build --target embedded
-cp config/deploy.env.example config/deploy.env
 ```
 
-填写 `config/deploy.env` 中的数据库密码和首次管理员密码，管理员密码至少 6 字符、UTF-8 最多 72 字节。该文件不会被 Spring Boot自动读取；下面的 Compose 命令显式加载它。不要提交填好密码的文件。数据库已有管理员时，启动变量不会重置其密码。
+在 `config/deploy.env.staging` / `config/deploy.env.production`（或 `config/deploy.env*.local`）填写数据库密码和首次管理员密码；管理员密码至少 6 字符、UTF-8 最多 72 字节。这些文件不会被 Spring Boot 自动读取；下面的 Compose 命令显式 `--env-file` 加载。真实密码用 `*.local`，不要提交。数据库已有管理员时，启动变量不会重置其密码。
 
 默认选择 PostgreSQL，地址为 `jdbc:postgresql://db:5432/multiendstack`。选择 MySQL 时改为 `jdbc:mysql://db:3306/multiendstack?allowPublicKeyRetrieval=true&useSSL=false`，并填写独立的 `MYSQL_ROOT_PASSWORD`。这里关闭 JDBC TLS 仅用于此本地容器网络；外部数据库应使用数据库服务器的可信 TLS 配置。
 

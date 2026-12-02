@@ -14,7 +14,7 @@
 | MULTIENDSTACK_COOKIE_SECURE | HTTPS 部署设 true；本地 HTTP 保持 false |
 | MULTIENDSTACK_COOKIE_NAME | 默认 JSESSIONID；本机多个项目可设置不同名称避免同域 Cookie 冲突 |
 
-按环境复制 `config/backend.env.<env>.example`（development / test / staging / production），由 `scripts/with-env.mjs` 注入进程；真实密码不放前端、Git 或产物中。PowerShell 使用 $env:变量名 设置环境。
+分环境文件为 `config/backend.env.<env>`（development / test / staging / production），由 `scripts/with-env.mjs` 注入进程；真实密码写 `*.local`，不放前端、Git 或产物中。PowerShell 使用 $env:变量名 设置环境。
 
 浏览器开发始终通过 /api 同域代理。外部服务使用配置中的 dev.backendMode=attach 与 dev.proxy['/api']，并保持正确端口。生产使用同域反向代理或嵌入式静态服务；本机不同端口仍共享 Cookie 域，请给独立后端设置不同 MULTIENDSTACK_COOKIE_NAME。不要结束其他项目占用端口的进程。
 
