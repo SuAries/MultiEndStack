@@ -2,20 +2,32 @@
 
 独立可运行 MultiEndStack 组合：**web** + **react** + **python**（默认 UI：`ant-design`）。
 
-## 获取本组合（只下载这一份）
+## 克隆
 
-不要整仓 clone。用下面命令**只拉取本目录**：
+本组合托管在聚合仓 [`SuAries/MultiEndStack`](https://github.com/SuAries/MultiEndStack) 的 `multiendstack-web-react-python/` 目录。  
+**请只克隆本组合，不要 `git clone` 整仓。**
+
+### 方式一：git sparse-checkout（推荐，保留 Git）
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/SuAries/MultiEndStack.git
+cd MultiEndStack
+git sparse-checkout set multiendstack-web-react-python
+cd multiendstack-web-react-python
+```
+
+### 方式二：degit（只取源码，无 Git 历史）
 
 ```sh
 npx --yes degit SuAries/MultiEndStack/multiendstack-web-react-python multiendstack-web-react-python
 cd multiendstack-web-react-python
 ```
 
-源码位置：[SuAries/MultiEndStack/multiendstack-web-react-python](https://github.com/SuAries/MultiEndStack/tree/main/multiendstack-web-react-python)
+浏览源码：[SuAries/MultiEndStack/multiendstack-web-react-python](https://github.com/SuAries/MultiEndStack/tree/main/multiendstack-web-react-python)
 
 ## 启动
 
-环境：Node.js **22.13+**。推荐 pnpm。
+环境：Node.js **22.13+**。推荐 pnpm。在**本组合目录**内执行：
 
 ```sh
 cp .env.development.example .env.development
@@ -80,4 +92,4 @@ Vue 可选：element-plus / ant-design / naive / arco / tdesign；React 可选�
 
 ## 说明
 
-由 MultiEndStack 维护者仓 `scripts/sync-apps.mjs` 生成并同步到聚合仓 [`SuAries/MultiEndStack`](https://github.com/SuAries/MultiEndStack)；业务真源在维护者仓 `shared/`，请勿期望本目录手工改动回流。
+由 MultiEndStack 维护者仓 `scripts/sync-apps.mjs` 生成并同步到聚合仓；业务真源在维护者仓 `shared/`，请勿期望本目录手工改动回流。
