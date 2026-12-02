@@ -25,19 +25,27 @@
 └── .env.production.example
 ```
 
-## 使用
+## 启动（在本目录执行）
 
-本组合是聚合仓 [`SuAries/MultiEndStack`](https://github.com/SuAries/MultiEndStack.git) 下的独立工程目录 `multiendstack-micro-child-vue-python`。
+环境：Node.js **22.13+**。推荐 pnpm。
 
 ```sh
-git clone https://github.com/SuAries/MultiEndStack.git
-cd MultiEndStack/multiendstack-micro-child-vue-python
 cp .env.development.example .env.development
 cp config/backend.env.development.example config/backend.env.development
 cp frontend/.env.development.example frontend/.env.development
 pnpm install
 pnpm dev
 ```
+
+浏览器打开：http://127.0.0.1:5173  
+默认账号：`admin` / `123456`。
+
+| 命令 | 作用 |
+| --- | --- |
+| `pnpm dev` | 开发（前后端） |
+| `pnpm check` | 检查 |
+| `pnpm build` | 生产构建 |
+| `pnpm build:staging` | 预生产构建 |
 
 ## 更换 UI（PC）
 
@@ -47,10 +55,23 @@ pnpm install
 ```
 
 Vue 可选：element-plus / ant-design / naive / arco / tdesign；React 可选：ant-design / arco / tdesign。仓内已含 `ui-packs/`。
+## 仅获取本组合（可选）
+
+本工程托管在聚合仓 [`SuAries/MultiEndStack`](https://github.com/SuAries/MultiEndStack) 的 `multiendstack-micro-child-vue-python/` 目录。若只想检出本组合：
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/SuAries/MultiEndStack.git
+cd MultiEndStack
+git sparse-checkout set multiendstack-micro-child-vue-python
+cd multiendstack-micro-child-vue-python
+```
+
+已 clone 整仓时，直接 `cd multiendstack-micro-child-vue-python` 即可。
+
 ## ENV
 
 按环境复制模板：`development` / `test` / `staging` / `production`（根目录、`frontend/`、`config/backend.env*.example`、`config/deploy.env*.example`）。  
-开发：`pnpm dev`；预生产构建：`pnpm build:staging`。详见 `docs/environment.md`。
+详见 `docs/environment.md`。
 
 ## 文档
 
@@ -60,4 +81,4 @@ Vue 可选：element-plus / ant-design / naive / arco / tdesign；React 可选�
 
 ## 说明
 
-本仓由 MultiEndStack 主仓 `scripts/sync-apps.mjs` 生成，业务真源在主仓 `shared/`。请勿期望本仓手工改动回流主仓。
+由 MultiEndStack 维护者仓 `scripts/sync-apps.mjs` 生成并同步到聚合仓；业务真源在维护者仓 `shared/`，请勿期望本目录手工改动回流。
