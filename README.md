@@ -1,130 +1,113 @@
 # MultiEndStack
 
-一体式多端管理后台工程套件：每个组合目录都是 **前端 + 后端 + 配置 + 文档** 齐套、可独立安装运行的完整应用，而不是只给脚手架半成品。
+一体式多端管理后台工程套件：每个 `multiendstack-*` 目录都是 **前端 + 后端 + 配置 + 文档** 齐套、可独立安装运行的完整应用。
 
-本仓库把常用技术栈的可运行组合放在同一处，方便对比选型与直接开工。
+## 怎么用（选一个组合，只下载那一个）
 
-## 一体式架构是什么
-
-每个 `multiendstack-*` 子目录都是一份完整工程：
-
-- **同仓一体**：`frontend/` 与 `backend/` 同目录交付，一套 `pnpm dev` 同时拉起前后端
-- **契约统一**：登录、RBAC、菜单、审计、会话等管理端能力按同一套 HTTP 契约实现
-- **多端同构**：Web / Tauri / Electron / 微前端 Host·Child 共用同一业务与 UI 能力底座
-- **后端可换**：同一前端能力可对接 Java / Node / Go / Python / Django，按目录选用即可
-- **开箱可跑**：含 ENV 模板、部署示例、`docs/`、IDE 指引（`AGENTS.md`）
-
-选型逻辑：先定端形态与前后端技术，再进入对应子目录开发，无需再拼仓库。
-
-## 怎么选组合
-
-目录命名：
-
-```text
-multiendstack-{target}-{frontend}-{backend}
-```
-
-| 维度 | 可选值 | 含义 |
-| --- | --- | --- |
-| target | `web` / `tauri` / `electron` / `micro-host` / `micro-child` | 运行形态 |
-| frontend | `vue` / `react` | 前端框架 |
-| backend | `java` / `node` / `go` / `python` / `django` | 后端运行时 |
-
-示例：
-
-| 需求 | 进入目录 |
-| --- | --- |
-| 浏览器管理后台，Vue + Java | `multiendstack-web-vue-java` |
-| 同上，React + Node | `multiendstack-web-react-node` |
-| 桌面端 Electron + Vue + Go | `multiendstack-electron-vue-go` |
-| 微前端主应用 | `multiendstack-micro-host-vue-java` |
-| 微前端子应用 | `multiendstack-micro-child-vue-java` |
-
-默认 UI：Vue → Element Plus；React → Ant Design。可在组合目录内用 `set-ui` 更换。
-
-完整矩阵约 **50** 个：`5 × 2 × 5`。
-
-## 快速开始
-
-环境：Node.js **22.13+**；Java 组合另需 **JDK 17+**。推荐 pnpm。
+**不要** `git clone` 整仓。选定组合后，用 `degit` **只拉取该目录**：
 
 ```sh
-git clone https://github.com/SuAries/MultiEndStack.git
-cd MultiEndStack/multiendstack-web-vue-java   # 换成你的组合
+# 示例：Electron + React + Django
+npx --yes degit SuAries/MultiEndStack/multiendstack-electron-react-django multiendstack-electron-react-django
+cd multiendstack-electron-react-django
 
 cp .env.development.example .env.development
 cp config/backend.env.development.example config/backend.env.development
 cp frontend/.env.development.example frontend/.env.development
-
 pnpm install
 pnpm dev
 ```
 
-浏览器打开：http://127.0.0.1:5173  
-默认账号：`admin` / `123456`（可用环境变量 `MULTIENDSTACK_ADMIN_USERNAME` / `MULTIENDSTACK_ADMIN_PASSWORD` 在首次初始化前覆盖）
+把路径里的组合名换成下表任意一行即可。环境：Node.js **22.13+**（Java 组合另需 JDK 17+），推荐 pnpm。
 
-常用脚本（在组合目录内）：
+目录命名：`multiendstack-{target}-{frontend}-{backend}`
 
-| 命令 | 作用 |
+| 维度 | 可选值 |
 | --- | --- |
-| `pnpm dev` | 开发（前后端） |
-| `pnpm check` | 检查 |
-| `pnpm build` | 生产构建 |
-| `pnpm build:staging` | 预生产构建 |
+| target | `web` / `tauri` / `electron` / `micro-host` / `micro-child` |
+| frontend | `vue` / `react` |
+| backend | `java` / `node` / `go` / `python` / `django` |
 
-### 更换 UI（PC）
+默认 UI：Vue → Element Plus；React → Ant Design。可在组合目录内 `node scripts/set-ui.mjs --ui naive` 更换。
 
-```sh
-node scripts/set-ui.mjs --ui naive   # 示例
-pnpm install
-```
+## 组合一览（共 50）
 
-- Vue：`element-plus` / `ant-design` / `naive` / `arco` / `tdesign`
-- React：`ant-design` / `arco` / `tdesign`
+### web
 
-### 桌面端说明
+| 目录 | 组合 | 只下载这一份 |
+| --- | --- | --- |
+| `multiendstack-web-vue-java` | web + vue + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-vue-java multiendstack-web-vue-java` |
+| `multiendstack-web-vue-node` | web + vue + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-vue-node multiendstack-web-vue-node` |
+| `multiendstack-web-vue-go` | web + vue + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-vue-go multiendstack-web-vue-go` |
+| `multiendstack-web-vue-python` | web + vue + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-vue-python multiendstack-web-vue-python` |
+| `multiendstack-web-vue-django` | web + vue + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-vue-django multiendstack-web-vue-django` |
+| `multiendstack-web-react-java` | web + react + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-react-java multiendstack-web-react-java` |
+| `multiendstack-web-react-node` | web + react + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-react-node multiendstack-web-react-node` |
+| `multiendstack-web-react-go` | web + react + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-react-go multiendstack-web-react-go` |
+| `multiendstack-web-react-python` | web + react + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-react-python multiendstack-web-react-python` |
+| `multiendstack-web-react-django` | web + react + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-web-react-django multiendstack-web-react-django` |
 
-- `tauri` / `electron`：先在该组合目录 `pnpm dev` 起后端与前端，再按该目录 `README` / `package.json` 启动桌面窗口（端口约定见目录内文档，桌面默认常为 **1420**）
-- `micro-host` / `micro-child`：Host 与 Child 需配对使用；Child 开发端口默认常为 **5174**
+### tauri
 
-## 仓库结构
+| 目录 | 组合 | 只下载这一份 |
+| --- | --- | --- |
+| `multiendstack-tauri-vue-java` | tauri + vue + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-vue-java multiendstack-tauri-vue-java` |
+| `multiendstack-tauri-vue-node` | tauri + vue + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-vue-node multiendstack-tauri-vue-node` |
+| `multiendstack-tauri-vue-go` | tauri + vue + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-vue-go multiendstack-tauri-vue-go` |
+| `multiendstack-tauri-vue-python` | tauri + vue + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-vue-python multiendstack-tauri-vue-python` |
+| `multiendstack-tauri-vue-django` | tauri + vue + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-vue-django multiendstack-tauri-vue-django` |
+| `multiendstack-tauri-react-java` | tauri + react + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-react-java multiendstack-tauri-react-java` |
+| `multiendstack-tauri-react-node` | tauri + react + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-react-node multiendstack-tauri-react-node` |
+| `multiendstack-tauri-react-go` | tauri + react + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-react-go multiendstack-tauri-react-go` |
+| `multiendstack-tauri-react-python` | tauri + react + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-react-python multiendstack-tauri-react-python` |
+| `multiendstack-tauri-react-django` | tauri + react + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-tauri-react-django multiendstack-tauri-react-django` |
 
-```text
-MultiEndStack/
-├── README.md                          # 本说明
-├── multiendstack-web-vue-java/        # 完整可运行应用
-├── multiendstack-web-react-java/
-├── multiendstack-electron-vue-node/
-├── multiendstack-micro-host-vue-java/
-└── …                                  # 其余组合
-```
+### electron
 
-单个组合内部（示意）：
+| 目录 | 组合 | 只下载这一份 |
+| --- | --- | --- |
+| `multiendstack-electron-vue-java` | electron + vue + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-vue-java multiendstack-electron-vue-java` |
+| `multiendstack-electron-vue-node` | electron + vue + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-vue-node multiendstack-electron-vue-node` |
+| `multiendstack-electron-vue-go` | electron + vue + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-vue-go multiendstack-electron-vue-go` |
+| `multiendstack-electron-vue-python` | electron + vue + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-vue-python multiendstack-electron-vue-python` |
+| `multiendstack-electron-vue-django` | electron + vue + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-vue-django multiendstack-electron-vue-django` |
+| `multiendstack-electron-react-java` | electron + react + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-react-java multiendstack-electron-react-java` |
+| `multiendstack-electron-react-node` | electron + react + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-react-node multiendstack-electron-react-node` |
+| `multiendstack-electron-react-go` | electron + react + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-react-go multiendstack-electron-react-go` |
+| `multiendstack-electron-react-python` | electron + react + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-react-python multiendstack-electron-react-python` |
+| `multiendstack-electron-react-django` | electron + react + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-electron-react-django multiendstack-electron-react-django` |
 
-```text
-multiendstack-web-vue-java/
-├── frontend/          # 前端
-├── backend/           # 后端
-├── config/            # 后端 / 部署 ENV 模板
-├── docs/              # 快速开始、API、RBAC、部署等
-├── deploy/            # 容器与部署示例
-├── ui-packs/          # 可切换 UI 包
-├── AGENTS.md          # 本组合架构与编码规范
-└── package.json       # dev / check / build
-```
+### micro-host
 
-## 文档与排障
+| 目录 | 组合 | 只下载这一份 |
+| --- | --- | --- |
+| `multiendstack-micro-host-vue-java` | micro-host + vue + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-vue-java multiendstack-micro-host-vue-java` |
+| `multiendstack-micro-host-vue-node` | micro-host + vue + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-vue-node multiendstack-micro-host-vue-node` |
+| `multiendstack-micro-host-vue-go` | micro-host + vue + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-vue-go multiendstack-micro-host-vue-go` |
+| `multiendstack-micro-host-vue-python` | micro-host + vue + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-vue-python multiendstack-micro-host-vue-python` |
+| `multiendstack-micro-host-vue-django` | micro-host + vue + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-vue-django multiendstack-micro-host-vue-django` |
+| `multiendstack-micro-host-react-java` | micro-host + react + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-react-java multiendstack-micro-host-react-java` |
+| `multiendstack-micro-host-react-node` | micro-host + react + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-react-node multiendstack-micro-host-react-node` |
+| `multiendstack-micro-host-react-go` | micro-host + react + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-react-go multiendstack-micro-host-react-go` |
+| `multiendstack-micro-host-react-python` | micro-host + react + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-react-python multiendstack-micro-host-react-python` |
+| `multiendstack-micro-host-react-django` | micro-host + react + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-host-react-django multiendstack-micro-host-react-django` |
 
-进入具体组合目录后查看：
+### micro-child
 
-- `README.md` — 该组合专用说明
-- `AGENTS.md` — 架构与编码约定（给 IDE / Agent）
-- `docs/quick-start.md` — 运行与联调
-- `docs/environment.md` — 环境变量
-- `docs/api.md` / `docs/rbac.md` / `docs/deployment.md` — API、权限、部署
+| 目录 | 组合 | 只下载这一份 |
+| --- | --- | --- |
+| `multiendstack-micro-child-vue-java` | micro-child + vue + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-vue-java multiendstack-micro-child-vue-java` |
+| `multiendstack-micro-child-vue-node` | micro-child + vue + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-vue-node multiendstack-micro-child-vue-node` |
+| `multiendstack-micro-child-vue-go` | micro-child + vue + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-vue-go multiendstack-micro-child-vue-go` |
+| `multiendstack-micro-child-vue-python` | micro-child + vue + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-vue-python multiendstack-micro-child-vue-python` |
+| `multiendstack-micro-child-vue-django` | micro-child + vue + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-vue-django multiendstack-micro-child-vue-django` |
+| `multiendstack-micro-child-react-java` | micro-child + react + java | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-react-java multiendstack-micro-child-react-java` |
+| `multiendstack-micro-child-react-node` | micro-child + react + node | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-react-node multiendstack-micro-child-react-node` |
+| `multiendstack-micro-child-react-go` | micro-child + react + go | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-react-go multiendstack-micro-child-react-go` |
+| `multiendstack-micro-child-react-python` | micro-child + react + python | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-react-python multiendstack-micro-child-react-python` |
+| `multiendstack-micro-child-react-django` | micro-child + react + django | `npx --yes degit SuAries/MultiEndStack/multiendstack-micro-child-react-django multiendstack-micro-child-react-django` |
 
-端口占用时开发脚本通常会自动顺延；后端默认常见为 `8088`，前端 `5173`（以终端输出为准）。
+## 说明
 
-## 许可
-
-Apache-2.0（见各组合目录内 `LICENSE` / `NOTICE`）。
+- 本仓库是**聚合托管**：便于浏览与对比全部组合；日常开工请用上面的 `degit` 只取一份。
+- 由维护者仓 `pnpm sync:apps:push` 同步生成；业务真源在维护者仓 `shared/`。
